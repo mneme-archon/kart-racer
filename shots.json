@@ -1,0 +1,6 @@
+[
+  { "file": "1-play.jpg", "url": "?shot=play&seed=7", "width": 1280, "height": 800, "description": "P4, loaded anchor, flooded Gullwing, real item row and harbour skyline" },
+  { "file": "2-grid.jpg", "url": "?shot=grid&seed=7", "width": 1280, "height": 800, "description": "Twelve karts under the chequered start gantry" },
+  { "file": "3-atlas.jpg", "url": "?shot=atlas&seed=7", "width": 1280, "height": 800, "description": "All twelve charts, surfaces, named-turn counts and medal pars" },
+  { "file": "4-finish.jpg", "url": "?shot=finish&seed=7", "width": 1280, "height": 800, "description": "Gold pennant, complete twelve-driver classification and bank summary" }
+]
