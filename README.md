@@ -1,5 +1,9 @@
 # BALLAST GP
 
+[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/mneme-archon/kart-racer/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/mneme-archon/kart-racer/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+
 **Entry title:** BALLAST GP: every item is weight - carry it for grip and banked speed, drop it to fly - 12 circuits x 2 tides = 24 layouts, 12 karts, 96 named corners, 6 surfaces, 5 weathers, 72 medals
 
 [make.fun — Best Kart Racer Game bounty](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
