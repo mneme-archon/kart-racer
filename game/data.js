@@ -60,7 +60,7 @@ const CORNER_NAMES = [
   ['Admiral', 'Brass Rail', 'Parade', 'Crown Hook', 'Fort Wall', 'Signal Cut', 'Victory', 'Grand Return']
 ];
 
-// Pars are full three-lap times, tuned against the actual resampled ribbon lengths.
+// Pars and every non-geometric ledger value are unchanged.
 const CIRCUIT_SPECS = [
   ['Gullwing Quay', 0, 'Lighthouse', 216, 0],
   ['Fishmarket Mile', 1, 'Auction hall', 180, 1],
@@ -76,6 +76,34 @@ const CIRCUIT_SPECS = [
   ['Admiralty Circuit', 5, 'Signal fort', 194, 11]
 ];
 
+// Twelve deliberately different chart silhouettes, each still twelve controls.
+const CHARTS = [
+  // Working quay, hooked western hairpin and broad Gullwing double apex.
+  [[0,300],[155,290],[270,190],[275,40],[210,-90],[270,-230],[120,-310],[-60,-270],[-240,-290],[-300,-90],[-220,100],[-170,270]],
+  // Narrow hairpin: long parallel market aisles, a hooked return.
+  [[-250,240],[20,240],[260,220],[290,150],[240,80],[20,80],[-130,60],[-140,-90],[40,-110],[220,-150],[160,-250],[-250,-230]],
+  // Angular foundry dogleg, with a deep inside elbow.
+  [[-280,230],[0,230],[260,220],[280,80],[80,40],[80,-180],[-30,-260],[-180,-240],[-190,-60],[-300,-40],[-320,60],[-300,150]],
+  // Long harbour straight and a very tight northern turnaround.
+  [[-95,330],[95,330],[105,200],[100,40],[85,-160],[70,-310],[0,-350],[-70,-310],[-85,-160],[-100,40],[-105,200],[-100,280]],
+  // Kidney: the abbey gardens carve a deep bay into the east side.
+  [[-80,290],[130,260],[260,140],[180,40],[30,0],[110,-100],[170,-240],[-30,-290],[-240,-180],[-280,0],[-240,170],[-170,250]],
+  // A triangular beacon run, three broad vertices and long exposed sides.
+  [[0,320],[90,170],[190,0],[290,-190],[240,-260],[90,-260],[-90,-260],[-240,-260],[-290,-190],[-190,0],[-90,170],[-40,280]],
+  // Twin-lobed drydock, pinched but not crossing at the central slipway.
+  [[-35,20],[-230,150],[-280,290],[-110,330],[60,220],[35,30],[220,-80],[280,-250],[110,-320],[-60,-230],[-60,-90],[-90,-20]],
+  // Rectangular canal with a square bite out of the towpath.
+  [[-290,250],[0,250],[290,250],[290,30],[290,-230],[70,-230],[70,-40],[-70,-40],[-70,-230],[-290,-230],[-290,-40],[-290,120]],
+  // Sweeping S around two customs basins.
+  [[-200,300],[80,300],[250,200],[150,70],[-100,-30],[-190,-150],[-80,-270],[200,-280],[280,-160],[100,-60],[0,90],[-260,160]],
+  // Crescent along the wreck reef; clearly open inner coastline.
+  [[-230,260],[20,320],[240,210],[300,0],[220,-220],[0,-310],[-230,-230],[-100,-160],[80,-140],[140,0],[50,130],[-110,160]],
+  // Sawtooth timber landings, with a long straight home bank.
+  [[-300,220],[-80,300],[60,150],[220,250],[310,100],[140,-30],[260,-170],[100,-300],[-80,-160],[-240,-260],[-300,-100],[-300,70]],
+  // Fort perimeter: chamfered diamond with a narrow parade spur.
+  [[0,330],[110,150],[300,60],[310,-80],[130,-150],[70,-300],[-70,-300],[-130,-150],[-310,-80],[-300,60],[-110,150],[-70,290]]
+];
+
 export const TIDES = [
   { name: 'Low tide', floodOffset: 0, reverseRows: false },
   { name: 'High tide', floodOffset: 2, reverseRows: true }
@@ -83,22 +111,6 @@ export const TIDES = [
 
 export const CIRCUITS = CIRCUIT_SPECS.map((spec, i) => {
   const [name, surface, landmark, par, seed] = spec;
-  const controls = [];
-  for (let p = 0; p < 12; p++) {
-    const angle = p / 12 * Math.PI * 2;
-    const radius = 240 + 35 * Math.sin(p * 1.7 + seed * .7);
-    controls.push([
-      Math.sin(angle) * radius * (1.05 + i % 3 * .10),
-      Math.cos(angle) * radius * (.87 + i % 4 * .04)
-    ]);
-  }
-  // A long working quay opens into a broad, readable double-apex turn.
-  if (i === 0) {
-    controls.splice(0, controls.length,
-      [0, 300], [155, 290], [270, 190], [275, 40],
-      [210, -90], [270, -230], [120, -310], [-60, -270],
-      [-240, -290], [-300, -90], [-220, 100], [-170, 270]);
-  }
   return {
     id: i,
     name,
@@ -106,7 +118,7 @@ export const CIRCUITS = CIRCUIT_SPECS.map((spec, i) => {
     landmark,
     par,
     seed,
-    controls,
+    controls: CHARTS[i],
     corners: CORNER_NAMES[i],
     tideSchedule: [3, 5, 2, 6, 4, 1, 7, 0],
     width: 24 + i % 3,
