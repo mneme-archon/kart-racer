@@ -1,4 +1,4 @@
-// Low harbour lenses; the C-key cockpit and chart cameras remain independent.
+// Harbour lenses with a clear racing line; C-key modes remain independent.
 import { Renderer } from './render.js';
 
 export class HarbourView extends Renderer {
@@ -6,19 +6,18 @@ export class HarbourView extends Renderer {
     const camera = super.cameraFor(state);
     const p = state.track.at(state.player.distance, state.player.lane);
     if (state.countdown > 0) {
-      // Look up the entire two-column grid, keeping the last row above the HUD.
       const tail = Math.min(...state.karts.map(k => k.distance));
-      const rear = state.track.at(tail - 20, 0);
+      const rear = state.track.at(tail - 25, 0);
       const target = state.track.at(4, 0);
       const length = Math.hypot(target.x - rear.x, target.z - rear.z);
       camera.x = rear.x;
       camera.z = rear.z;
-      camera.y = rear.y + 9.4;
+      camera.y = rear.y + 12.5;
       camera.tx = (target.x - rear.x) / length;
       camera.tz = (target.z - rear.z) / length;
-      camera.pitch = .09;
+      camera.pitch = .12;
       camera.focal = 780;
-      camera.horizon = 300;
+      camera.horizon = 315;
     }
     if (state.finished) {
       camera.x = p.x - camera.tx * 23 - camera.tz * 10;
@@ -40,8 +39,7 @@ export class HarbourView extends Renderer {
   polygon(points, fill, stroke, line) {
     const before = this.faces.length;
     super.polygon(points, fill, stroke, line);
-    // Near-plane-clipped paving can span the lens. Its average depth must not
-    // paint over wheels: sort the flat ground as a separate background layer.
+    // Ground is a background pass, never a near-plane veil over wheels.
     if (!this.roadPass || this.faces.length === before) return;
     const heights = points.map(p => p.y || 0);
     if (Math.max(...heights) < 1.4 && Math.max(...heights) - Math.min(...heights) < .5) {
@@ -84,10 +82,7 @@ export class HarbourView extends Renderer {
     const relative = ((distance - state.player.distance) % track.length + track.length) % track.length;
     if (relative > 360) return;
     this.lighthouse(track.at(distance, -39), .65);
-    const sign = track.at(distance - 18, -24);
-    this.label({ ...sign, y: sign.y + 4 }, 'GULLWING / KEEP THE WEIGHT', {
-      size: 16, color: '#f5e7bc', bg: '#173b49'
-    });
+    // The landmark remains; its extra floating slogan no longer crowds rivals.
   }
 
   draw(state, clock) {
@@ -107,7 +102,6 @@ export class HarbourView extends Renderer {
   }
 }
 
-// Projection-handedness check shared with the browser verification script.
 export function screenRightOf(tangent, delta) {
   return delta.x * tangent.tz - delta.z * tangent.tx;
 }
